@@ -1,0 +1,1191 @@
+:root {
+  --dorado: #d4af37;
+  --dorado-oscuro: #b8951a;
+  --negro: #000000;
+  --gris-oscuro: #1a1a1a;
+  --gris-medio: #2d2d2d;
+  --gris-claro: #404040;
+  --blanco: #ffffff;
+  --verde: #28a745;
+  --rojo: #dc3545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  color: var(--blanco);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Página de Login - MEJORADO */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-container {
+  background: rgba(26, 26, 26, 0.95);
+  padding: 3rem;
+  border-radius: 15px;
+  border: 2px solid var(--dorado);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  backdrop-filter: blur(10px);
+}
+
+.login-container h2 {
+  color: var(--dorado);
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* Formularios de Login y Registro */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input-group input {
+  padding: 0.8rem;
+  border: 2px solid var(--dorado);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  border-color: var(--dorado);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.error-message {
+  color: var(--rojo);
+  font-size: 0.9rem;
+  background: rgba(220, 53, 69, 0.1);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--rojo);
+  margin-top: -0.5rem;
+}
+
+.success-message {
+  color: var(--verde);
+  font-size: 0.9rem;
+  background: rgba(40, 167, 69, 0.1);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--verde);
+  margin-top: -0.5rem;
+}
+
+.toggle-form {
+  text-align: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.toggle-form p {
+  color: var(--blanco);
+  font-size: 0.95rem;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--dorado);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  text-decoration: underline;
+  padding: 0;
+  font-family: inherit;
+}
+
+.link-button:hover {
+  color: var(--dorado-oscuro);
+  text-decoration-thickness: 2px;
+}
+
+.login-credentials {
+  margin-top: 1.5rem;
+  color: var(--dorado);
+  font-size: 0.9rem;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Navbar - MEJORADO */
+.navbar {
+  background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 100%);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--dorado);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.logo h2 {
+  color: var(--dorado);
+  font-size: 1.8rem;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Botones de navegación */
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.8rem 1.2rem;
+  transition: all 0.3s;
+  font-family: inherit;
+  font-size: 1rem;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+.nav-link:hover {
+  color: var(--dorado);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.nav-link.active {
+  color: var(--dorado);
+  background: rgba(212, 175, 55, 0.15);
+  border-bottom: 3px solid var(--dorado);
+}
+
+.usuario-info {
+  color: var(--dorado);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.2rem;
+  border-left: 2px solid var(--dorado);
+}
+
+/* Componente Botón Personalizado - MEJORADO */
+.custom-btn {
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.custom-btn:hover::before {
+  left: 100%;
+}
+
+.custom-btn.primary {
+  background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro));
+  color: var(--negro);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.custom-btn.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+}
+
+.custom-btn.secondary {
+  background: transparent;
+  color: var(--dorado);
+  border: 2px solid var(--dorado);
+}
+
+.custom-btn.secondary:hover {
+  background: var(--dorado);
+  color: var(--negro);
+  transform: translateY(-2px);
+}
+
+.custom-btn.danger {
+  background: linear-gradient(135deg, #ff5f6d, #ff2d55);
+  color: var(--blanco);
+  border: none;
+  box-shadow: 0 4px 12px rgba(255, 45, 85, 0.25);
+}
+
+.custom-btn.danger:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 45, 85, 0.4);
+}
+
+.custom-btn.large {
+  padding: 1.2rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.custom-btn.small {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Páginas Comunes - MEJORADO */
+.page {
+  min-height: calc(100vh - 80px);
+  padding: 2rem;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hero Section - MEJORADO */
+.hero {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  border: 2px solid var(--dorado);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: var(--dorado);
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  animation: slideIn 1s ease;
+}
+
+.descripcion {
+  font-size: 1.4rem;
+  margin-bottom: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* Secciones - MEJORADO */
+.servicios, .galeria, .reservas, .contacto {
+  padding: 4rem 0;
+}
+
+.servicios h2, .galeria h2, .reservas h2, .contacto h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--dorado);
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.servicios h2::after, .galeria h2::after, .reservas h2::after, .contacto h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: var(--dorado);
+}
+
+/* SERVICIOS MEJORADO */
+.servicios-descripcion {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  opacity: 0.8;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto 5rem;
+}
+
+.servicio-card {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 2px solid var(--dorado);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.servicio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--dorado), var(--dorado-oscuro));
+}
+
+.servicio-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+  border-color: var(--dorado-oscuro);
+}
+
+.servicio-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.servicio-icono {
+  font-size: 2.5rem;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--dorado);
+}
+
+.servicio-header h3 {
+  color: var(--dorado);
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.servicio-precio {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--dorado);
+  margin-bottom: 1rem;
+  text-align: center;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 1rem;
+  border-radius: 15px;
+  border: 1px solid var(--dorado);
+}
+
+.servicio-duracion {
+  font-size: 1rem;
+  color: var(--blanco);
+  opacity: 0.7;
+  font-weight: normal;
+}
+
+.servicio-descripcion {
+  color: var(--blanco);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.servicio-caracteristicas {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.servicio-caracteristicas li {
+  color: var(--blanco);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.servicio-caracteristicas li:last-child {
+  border-bottom: none;
+}
+
+.servicio-actions {
+  text-align: center;
+}
+
+.servicio-actions .custom-btn {
+  width: 100%;
+}
+
+/* Información Adicional */
+.servicios-info-adicional {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-card {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+  padding: 2rem;
+  border-radius: 15px;
+  border: 1px solid var(--dorado);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-card h4 {
+  color: var(--dorado);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.info-card p {
+  color: var(--blanco);
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* GALERÍA MEJORADA - FIX PARA 4 IMÁGENES */
+.galeria-descripcion {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  opacity: 0.8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* FIX: Forzar 2 columnas en desktop y 1 en móvil */
+@media (min-width: 1024px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.foto-card {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--dorado);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.foto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--dorado), var(--dorado-oscuro));
+  z-index: 2;
+}
+
+.foto-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+}
+
+.foto-container {
+  overflow: hidden;
+  height: 320px;
+  position: relative;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.foto-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+/* DEBUG PARA IMÁGENES - DESCOMENTA SI NO SE VEN LAS IMÁGENES */
+/*
+.foto-container {
+  background: linear-gradient(45deg, #333, #555);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.foto-container::before {
+  content: "Cargando imagen...";
+  position: absolute;
+  color: var(--dorado);
+  font-weight: bold;
+  z-index: 1;
+}
+
+.foto-container img {
+  position: relative;
+  z-index: 2;
+  border: 2px solid red;
+}
+
+.foto-container img[src*="Corte"] {
+  border-color: green;
+}
+*/
+
+.foto-card:hover .foto-container img {
+  transform: scale(1.1);
+}
+
+.foto-info {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.foto-info h3 {
+  color: var(--dorado);
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.foto-descripcion {
+  color: var(--blanco);
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.foto-info .precio {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--dorado);
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  display: inline-block;
+  border: 1px solid var(--dorado);
+  margin-top: auto;
+}
+
+/* SISTEMA DE RESERVAS - NUEVO */
+.semana-selector {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.tabla-reservas-container {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid var(--dorado);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tabla-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.tabla-horarios th {
+  background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro));
+  color: var(--negro);
+  padding: 1.2rem;
+  text-align: center;
+  font-weight: 700;
+  border: 2px solid var(--dorado-oscuro);
+}
+
+.tabla-horarios td {
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--gris-claro);
+  transition: all 0.3s;
+}
+
+.hora-disponible {
+  background: rgba(40, 167, 69, 0.1);
+  color: var(--blanco);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.hora-disponible::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(40, 167, 69, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.hora-disponible:hover::before {
+  left: 100%;
+}
+
+.hora-disponible:hover {
+  background: rgba(40, 167, 69, 0.3);
+  transform: scale(1.05);
+}
+
+.hora-ocupada {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--blanco);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.hora-actual {
+  background: rgba(212, 175, 55, 0.2);
+  border: 2px solid var(--dorado);
+}
+
+.hora-info {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  opacity: 0.8;
+}
+
+/* Contacto - MEJORADO */
+.contacto-info {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  padding: 3rem;
+  border-radius: 20px;
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 2px solid var(--dorado);
+  text-align: center;
+}
+
+.contacto-info p {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contacto-info strong {
+  color: var(--dorado);
+  min-width: 120px;
+  text-align: right;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.social-links a {
+  color: var(--dorado);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  border: 2px solid var(--dorado);
+  border-radius: 10px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social-links a:hover {
+  background: var(--dorado);
+  color: var(--negro);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Formularios - MEJORADO */
+.login-form {
+  width: 100%;
+}
+
+.input-group {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.input-group input, .input-group select {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--dorado);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--blanco);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.input-group input:focus, .input-group select:focus {
+  outline: none;
+  border-color: var(--dorado-oscuro);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.error-message {
+  color: var(--rojo);
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  background: rgba(220, 53, 69, 0.1);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--rojo);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-contenido {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  padding: 40px;
+  border-radius: 15px;
+  border: 3px solid var(--dorado);
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--dorado);
+  padding-bottom: 15px;
+}
+
+.modal-header h3 {
+  color: var(--dorado);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.cerrar-modal {
+  background: none;
+  border: none;
+  color: var(--dorado);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.cerrar-modal:hover {
+  color: var(--blanco);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .nav-link {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 4rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .descripcion {
+    font-size: 1.1rem;
+  }
+
+  .page {
+    padding: 1rem;
+  }
+
+  .servicios h2, .galeria h2, .reservas h2, .contacto h2 {
+    font-size: 2rem;
+  }
+
+  .servicios-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .servicio-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .servicio-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .semana-selector {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .custom-btn {
+    width: 200px;
+  }
+
+  .tabla-horarios {
+    font-size: 0.8rem;
+  }
+
+  .tabla-horarios th,
+  .tabla-horarios td {
+    padding: 0.5rem;
+  }
+
+  .servicios-info-adicional {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto-info p {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .contacto-info strong {
+    text-align: center;
+  }
+
+  .social-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 2rem 1rem;
+  }
+
+  .servicios-grid, .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto-info {
+    padding: 2rem 1rem;
+  }
+
+  .modal-contenido {
+    padding: 25px;
+    margin: 20px;
+  }
+}
+
+/* Estilos para el Modal de Edición de Usuario */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: rgba(26, 26, 26, 0.95);
+  border: 2px solid var(--dorado);
+  border-radius: 15px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 1rem;
+}
+
+.modal-header h3 {
+  color: var(--dorado);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--dorado);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.modal-close:hover {
+  color: var(--dorado-oscuro);
+  transform: scale(1.2);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 0.8rem;
+  border: 2px solid var(--dorado);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.modal-actions .custom-btn {
+  flex: 1;
+}
+
+.edit-message {
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.edit-message.success {
+  background: rgba(40, 167, 69, 0.15);
+  color: var(--verde);
+  border-left: 4px solid var(--verde);
+}
+
+.edit-message.error {
+  background: rgba(220, 53, 69, 0.15);
+  color: var(--rojo);
+  border-left: 4px solid var(--rojo);
+}
+
